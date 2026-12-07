@@ -1,1 +1,278 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b16">
+<title>AmritVela – Gurbani</title>
+<style>
+:root{--bg:#071b16;--panel:#102820;--gold:#e5c477;--muted:#aabbb2;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,Arial,sans-serif}
+header{text-align:center;padding:30px 15px 20px;background:linear-gradient(145deg,#143d2d,#071b16)}
+.logo{font-size:38px;color:var(--gold)}
+h1{margin:5px;color:var(--gold);letter-spacing:2px}
+header p{color:var(--muted);margin:5px}
+main{max-width:760px;margin:auto;padding:16px}
+section{background:var(--panel);padding:18px;border-radius:16px;margin:15px 0;border:1px solid #29483a}
+h2{color:var(--gold);font-size:19px;margin:0 0 14px}
+input,select,button{font:inherit}
+input[type=text],input[type=url]{width:100%;padding:13px;border-radius:10px;border:1px solid #496557;background:#071b16;color:white;margin:7px 0}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--gold);color:#17251c;font-weight:700;cursor:pointer;margin:5px 3px}
+button.secondary{background:#29483a;color:white}
+button:disabled{opacity:.5}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+.result{padding:14px;margin:10px 0;border:1px solid #496557;border-radius:12px;background:#0a211a}
+.result p{color:#f1dfad;line-height:1.9;white-space:pre-wrap}
+#reader{line-height:2.2;font-size:19px;white-space:pre-wrap;color:#f5e7bd}
+audio{width:100%;margin-top:12px}
+a{color:var(--gold)}
+label{display:block;margin-top:10px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">☬</div>
+<h1>AMRITVELA</h1>
+<p>Listen • Read • Remember Gurbani</p>
+</header>
+
+<main>
+<section>
+<h2>☬ Search Shabad</h2>
+<input id="search" type="text" placeholder="Search Gurbani in Punjabi or English">
+<label>Search language</label>
+<select id="language">
+<option value="3">English</option>
+<option value="1">Gurmukhi / Punjabi</option>
+</select>
+<button onclick="searchShabad()">Search Shabad</button>
+<p class="small" id="searchStatus">Search Gurbani from the available scripture database.</p>
+<div id="results"></div>
+</section>
+
+<section>
+<h2>📖 Gurbani Reader</h2>
+<p class="small">Read a Shabad by searching above, or enter an Ang number.</p>
+<input id="ang" type="text" inputmode="numeric" placeholder="Enter Ang number (1–1430)">
+<button onclick="loadAng()">Open Ang</button>
+<div id="reader"></div>
+</section>
+
+<section>
+<h2>🎧 YouTube Kirtan</h2>
+<p class="small">Find Kirtan recordings on YouTube. Choose a recording to listen on YouTube.</p>
+<input id="ytSearch" type="text" placeholder="Search Shabad or Kirtan">
+<button onclick="youtubeSearch()">Search YouTube</button>
+<div id="youtubeLink"></div>
+<label>Or paste a YouTube video link</label>
+<input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+<button onclick="playYoutube()">Play YouTube video</button>
+<div id="youtubePlayer"></div>
+</section>
+
+<section>
+<h2>🎵 My Audio Library</h2>
+<p class="small">Upload your own Kirtan or Shabad audio files. Files are saved in this browser on this device.</p>
+<input id="audioFiles" type="file" accept="audio/*" multiple>
+<div id="library"></div>
+<div id="audioPlayer"></div>
+</section>
+</main>
+
+<footer>☬ Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh ☬<br>AmritVela</footer>
+
+<script>
+const API="https://api.gurbaninow.com/v2";
+const $=id=>document.getElementById(id);
+
+function textFrom(obj){
+  let found=[];
+  function walk(x){
+    if(!x)return;
+    if(Array.isArray(x)){x.forEach(walk);return}
+    if(typeof x==="object"){
+      for(const [k,v] of Object.entries(x)){
+        if(["unicode","text","gurmukhi"].includes(k)&&typeof v==="string"){
+          found.push(v);
+        }else if(typeof v==="object"){walk(v)}
+      }
+    }
+  }
+  walk(obj);
+  return [...new Set(found)].join("\n");
+}
+
+async function searchShabad(){
+  const q=$("search").value.trim();
+  if(!q){$("searchStatus").textContent="Please enter a Shabad to search.";return}
+  $("results").innerHTML="";
+  $("searchStatus").textContent="Searching Gurbani...";
+  try{
+    const type=$("language").value;
+    const url=API+"/search/"+encodeURIComponent(q)+"?source=G&searchtype="+type+"&results=15";
+    const res=await fetch(url);
+    if(!res.ok)throw Error("Search service unavailable");
+    const data=await res.json();
+    const list=data.shabads||data.results||[];
+    if(!list.length){
+      $("searchStatus").textContent="No results found. Try another spelling.";
+      return;
+    }
+    $("searchStatus").textContent=list.length+" results found.";
+    list.forEach((item)=>{
+      const id=item.shabadid||item.id;
+      const snippet=textFrom(item)||"Open this Shabad to view its full text.";
+      const card=document.createElement("div");
+      card.className="result";
+      const p=document.createElement("p");
+      p.textContent=snippet.slice(0,500);
+      const b=document.createElement("button");
+      b.textContent="Read full Shabad";
+      b.onclick=()=>loadShabad(id);
+      card.append(p,b);
+      $("results").append(card);
+    });
+  }catch(e){
+    $("searchStatus").textContent="Could not connect. Check your internet and try again.";
+  }
+}
+
+async function loadShabad(id){
+  if(!id)return;
+  $("reader").textContent="Loading Shabad...";
+  try{
+    const res=await fetch(API+"/shabad/"+encodeURIComponent(id));
+    if(!res.ok)throw Error();
+    const data=await res.json();
+    const txt=textFrom(data);
+    $("reader").textContent=txt||JSON.stringify(data,null,2);
+    $("reader").scrollIntoView({behavior:"smooth"});
+  }catch(e){
+    $("reader").textContent="Unable to load this Shabad. Please try again.";
+  }
+}
+
+async function loadAng(){
+  const n=Number($("ang").value);
+  if(!Number.isInteger(n)||n<1||n>1430){
+    $("reader").textContent="Enter a valid Ang number from 1 to 1430.";
+    return;
+  }
+  $("reader").textContent="Loading Ang "+n+"...";
+  try{
+    const res=await fetch(API+"/ang/"+n);
+    if(!res.ok)throw Error();
+    const data=await res.json();
+    const txt=textFrom(data);
+    $("reader").textContent=txt||JSON.stringify(data,null,2);
+  }catch(e){
+    $("reader").textContent="Unable to load this Ang. Please try again.";
+  }
+}
+
+function youtubeSearch(){
+  const q=$("ytSearch").value.trim();
+  if(!q)return;
+  const url="https://www.youtube.com/results?search_query="+encodeURIComponent(q+" Gurbani Kirtan");
+  $("youtubeLink").innerHTML='<a href="'+url+'" target="_blank" rel="noopener">Open YouTube Kirtan search ↗</a>';
+}
+
+function playYoutube(){
+  const raw=$("ytUrl").value.trim();
+  let id="";
+  try{
+    const u=new URL(raw);
+    if(u.hostname.includes("youtu.be"))id=u.pathname.slice(1);
+    else if(u.hostname.includes("youtube.com"))id=u.searchParams.get("v")||u.pathname.split("/").pop();
+  }catch(e){}
+  if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){
+    $("youtubePlayer").textContent="Please paste a valid YouTube video link.";
+    return;
+  }
+  $("youtubePlayer").innerHTML='<iframe width="100%" height="220" src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube Kirtan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;border-radius:12px"></iframe>';
+}
+
+/* Personal audio library stored in this browser */
+let db;
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open("AmritVelaAudio",1);
+    request.onupgradeneeded=()=>{
+      request.result.createObjectStore("tracks",{keyPath:"id",autoIncrement:true});
+    };
+    request.onsuccess=()=>{db=request.result;resolve(db)};
+    request.onerror=()=>reject(request.error);
+  });
+}
+function getAllTracks(){
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("tracks","readonly");
+    const req=tx.objectStore("tracks").getAll();
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function refreshLibrary(){
+  try{
+    const tracks=await getAllTracks();
+    $("library").innerHTML="";
+    if(!tracks.length){
+      $("library").textContent="Your audio library is empty. Upload your first recording.";
+      return;
+    }
+    tracks.forEach(track=>{
+      const row=document.createElement("div");
+      row.className="result";
+      const name=document.createElement("p");
+      name.textContent=track.name;
+      const play=document.createElement("button");
+      play.textContent="Play";
+      play.onclick=()=>{
+        const url=URL.createObjectURL(track.file);
+        $("audioPlayer").innerHTML="";
+        const audio=document.createElement("audio");
+        audio.controls=true;
+        audio.src=url;
+        $("audioPlayer").append(audio);
+        audio.play();
+      };
+      const remove=document.createElement("button");
+      remove.textContent="Delete";
+      remove.className="secondary";
+      remove.onclick=async()=>{
+        if(!confirm("Delete this recording?"))return;
+        const tx=db.transaction("tracks","readwrite");
+        tx.objectStore("tracks").delete(track.id);
+        tx.oncomplete=refreshLibrary;
+      };
+      row.append(name,play,remove);
+      $("library").append(row);
+    });
+  }catch(e){
+    $("library").textContent="Could not open your audio library.";
+  }
+}
+$("audioFiles").addEventListener("change",async e=>{
+  const files=[...e.target.files];
+  for(const file of files){
+    if(!file.type.startsWith("audio/"))continue;
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction("tracks","readwrite");
+      tx.objectStore("tracks").add({name:file.name,file});
+      tx.oncomplete=resolve;
+      tx.onerror=reject;
+    });
+  }
+  e.target.value="";
+  refreshLibrary();
+});
+openDB().then(refreshLibrary).catch(()=>{
+  $("library").textContent="Audio storage is unavailable in this browser.";
+});
+</script>
+</body>
+</html>
+
