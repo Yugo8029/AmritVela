@@ -5,274 +5,743 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b16">
-<title>AmritVela – Gurbani</title>
+<title>AmritVela | Gurbani</title>
+
 <style>
-:root{--bg:#071b16;--panel:#102820;--gold:#e5c477;--muted:#aabbb2;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,Arial,sans-serif}
-header{text-align:center;padding:30px 15px 20px;background:linear-gradient(145deg,#143d2d,#071b16)}
-.logo{font-size:38px;color:var(--gold)}
-h1{margin:5px;color:var(--gold);letter-spacing:2px}
-header p{color:var(--muted);margin:5px}
-main{max-width:760px;margin:auto;padding:16px}
-section{background:var(--panel);padding:18px;border-radius:16px;margin:15px 0;border:1px solid #29483a}
-h2{color:var(--gold);font-size:19px;margin:0 0 14px}
-input,select,button{font:inherit}
-input[type=text],input[type=url]{width:100%;padding:13px;border-radius:10px;border:1px solid #496557;background:#071b16;color:white;margin:7px 0}
-button{border:0;border-radius:10px;padding:12px 16px;background:var(--gold);color:#17251c;font-weight:700;cursor:pointer;margin:5px 3px}
-button.secondary{background:#29483a;color:white}
-button:disabled{opacity:.5}
-.small{font-size:13px;color:var(--muted);line-height:1.6}
-.result{padding:14px;margin:10px 0;border:1px solid #496557;border-radius:12px;background:#0a211a}
-.result p{color:#f1dfad;line-height:1.9;white-space:pre-wrap}
-#reader{line-height:2.2;font-size:19px;white-space:pre-wrap;color:#f5e7bd}
-audio{width:100%;margin-top:12px}
-a{color:var(--gold)}
-label{display:block;margin-top:10px;color:var(--muted)}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+:root {
+  --bg:#071b16;
+  --panel:#102820;
+  --gold:#e5c477;
+  --muted:#aabbb2;
+  --white:#ffffff;
+  --border:#29483a;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:system-ui,Arial,sans-serif;
+}
+header {
+  text-align:center;
+  padding:35px 15px 25px;
+  background:linear-gradient(145deg,#174b35,#071b16);
+}
+.logo {font-size:48px;color:var(--gold)}
+h1 {
+  color:var(--gold);
+  letter-spacing:4px;
+  margin:5px;
+  font-size:32px;
+}
+header p {color:var(--muted)}
+main {max-width:760px;margin:auto;padding:15px}
+section {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  margin:17px 0;
+}
+h2 {color:var(--gold);font-size:21px;margin-top:0}
+input,select,button {font:inherit}
+input[type=text],input[type=url],select {
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #496557;
+  background:#071b16;
+  color:white;
+  margin:8px 0;
+}
+button {
+  padding:12px 17px;
+  border:0;
+  border-radius:10px;
+  background:var(--gold);
+  color:#17251c;
+  font-weight:700;
+  cursor:pointer;
+  margin:5px 3px;
+}
+button.secondary {
+  background:#29483a;
+  color:white;
+}
+button:disabled {opacity:.5}
+.small {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.status {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:12px;
+}
+.result {
+  background:#0a211a;
+  border:1px solid #496557;
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0;
+}
+.gurbani {
+  color:#f5dfaa;
+  font-size:20px;
+  line-height:2;
+  white-space:pre-wrap;
+}
+.translation {
+  color:#c5d1c9;
+  line-height:1.8;
+  white-space:pre-wrap;
+}
+#reader {
+  line-height:2.2;
+  font-size:19px;
+  color:#f5dfaa;
+  white-space:pre-wrap;
+}
+audio {width:100%;margin:12px 0}
+iframe {
+  width:100%;
+  border:0;
+  border-radius:12px;
+  margin-top:12px;
+}
+a {color:var(--gold)}
+label {
+  display:block;
+  color:var(--muted);
+  margin-top:10px;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 15px;
+  font-size:13px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">☬</div>
-<h1>AMRITVELA</h1>
-<p>Listen • Read • Remember Gurbani</p>
+  <div class="logo">☬</div>
+  <h1>AMRITVELA</h1>
+  <p>Listen • Read • Remember Gurbani</p>
 </header>
 
 <main>
+
 <section>
-<h2>☬ Search Shabad</h2>
-<input id="search" type="text" placeholder="Search Gurbani in Punjabi or English">
-<label>Search language</label>
-<select id="language">
-<option value="3">English</option>
-<option value="1">Gurmukhi / Punjabi</option>
-</select>
-<button onclick="searchShabad()">Search Shabad</button>
-<p class="small" id="searchStatus">Search Gurbani from the available scripture database.</p>
-<div id="results"></div>
+  <h2>☬ Search Shabad</h2>
+
+  <input id="search"
+    type="text"
+    placeholder="Search Mool Mantar, Waheguru...">
+
+  <label>Search language</label>
+  <select id="language">
+    <option value="4">Romanized Punjabi</option>
+    <option value="2">Gurmukhi / Punjabi</option>
+    <option value="3">English translation</option>
+  </select>
+
+  <button id="searchBtn" onclick="searchShabad()">
+    Search Shabad
+  </button>
+
+  <div id="searchStatus" class="status">
+    Search Gurbani from Sri Guru Granth Sahib Ji.
+  </div>
+
+  <div id="results"></div>
 </section>
 
 <section>
-<h2>📖 Gurbani Reader</h2>
-<p class="small">Read a Shabad by searching above, or enter an Ang number.</p>
-<input id="ang" type="text" inputmode="numeric" placeholder="Enter Ang number (1–1430)">
-<button onclick="loadAng()">Open Ang</button>
-<div id="reader"></div>
+  <h2>📖 Gurbani Reader</h2>
+
+  <p class="small">
+    Read Gurbani by entering an Ang number.
+    Sri Guru Granth Sahib Ji contains 1430 Angs.
+  </p>
+
+  <input id="ang"
+    type="number"
+    min="1"
+    max="1430"
+    placeholder="Enter Ang number (1–1430)">
+
+  <button onclick="loadAng()">Open Ang</button>
+
+  <div id="reader"></div>
 </section>
 
 <section>
-<h2>🎧 YouTube Kirtan</h2>
-<p class="small">Find Kirtan recordings on YouTube. Choose a recording to listen on YouTube.</p>
-<input id="ytSearch" type="text" placeholder="Search Shabad or Kirtan">
-<button onclick="youtubeSearch()">Search YouTube</button>
-<div id="youtubeLink"></div>
-<label>Or paste a YouTube video link</label>
-<input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
-<button onclick="playYoutube()">Play YouTube video</button>
-<div id="youtubePlayer"></div>
+  <h2>🎧 YouTube Kirtan</h2>
+
+  <p class="small">
+    Search for your favourite Shabad Kirtan.
+  </p>
+
+  <input id="ytSearch"
+    type="text"
+    placeholder="Search Kirtan or Shabad">
+
+  <button onclick="youtubeSearch()">Search YouTube</button>
+
+  <div id="youtubeLink"></div>
+
+  <label>Paste a YouTube video link</label>
+
+  <input id="ytUrl"
+    type="url"
+    placeholder="https://www.youtube.com/watch?v=...">
+
+  <button onclick="playYoutube()">Play Kirtan</button>
+
+  <div id="youtubePlayer"></div>
 </section>
 
 <section>
-<h2>🎵 My Audio Library</h2>
-<p class="small">Upload your own Kirtan or Shabad audio files. Files are saved in this browser on this device.</p>
-<input id="audioFiles" type="file" accept="audio/*" multiple>
-<div id="library"></div>
-<div id="audioPlayer"></div>
+  <h2>🎵 My Audio Library</h2>
+
+  <p class="small">
+    Upload your own Shabad or Kirtan recordings.
+    Audio files are stored in this browser on this device.
+  </p>
+
+  <input id="audioFiles"
+    type="file"
+    accept="audio/*"
+    multiple>
+
+  <div id="library"></div>
+  <div id="audioPlayer"></div>
 </section>
+
 </main>
 
-<footer>☬ Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh ☬<br>AmritVela</footer>
+<footer>
+  ☬ Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh ☬
+  <br><br>
+  Made with devotion • AmritVela
+</footer>
 
 <script>
-const API="https://api.gurbaninow.com/v2";
-const $=id=>document.getElementById(id);
+/* ==================================
+   AMRITVELA GURBANI API
+================================== */
 
-function textFrom(obj){
-  let found=[];
-  function walk(x){
-    if(!x)return;
-    if(Array.isArray(x)){x.forEach(walk);return}
-    if(typeof x==="object"){
-      for(const [k,v] of Object.entries(x)){
-        if(["unicode","text","gurmukhi"].includes(k)&&typeof v==="string"){
-          found.push(v);
-        }else if(typeof v==="object"){walk(v)}
+const API = "https://api.banidb.com/v2";
+
+const $ = id => document.getElementById(id);
+
+
+/* ==================================
+   GENERAL API HELPERS
+================================== */
+
+async function apiGet(path) {
+  const response = await fetch(API + path);
+
+  if (!response.ok) {
+    throw new Error("API error: " + response.status);
+  }
+
+  return await response.json();
+}
+
+function getRecords(data) {
+  if (Array.isArray(data)) return data;
+
+  if (!data || typeof data !== "object") return [];
+
+  for (const key of [
+    "results",
+    "lines",
+    "searchResults",
+    "search_results",
+    "data"
+  ]) {
+    if (Array.isArray(data[key])) return data[key];
+  }
+
+  return [];
+}
+
+function findShabadId(obj) {
+  if (!obj || typeof obj !== "object") return null;
+
+  if (Array.isArray(obj)) {
+    for (const item of obj) {
+      const found = findShabadId(item);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  for (const key of [
+    "shabadId",
+    "shabadID",
+    "shabadid",
+    "shabad_id"
+  ]) {
+    if (obj[key] !== undefined && obj[key] !== null) {
+      return obj[key];
+    }
+  }
+
+  for (const value of Object.values(obj)) {
+    if (value && typeof value === "object") {
+      const found = findShabadId(value);
+      if (found) return found;
+    }
+  }
+
+  return null;
+}
+
+function collectTexts(obj) {
+  const output = [];
+  const seen = new Set();
+
+  const keys = [
+    "unicode",
+    "gurmukhi",
+    "text",
+    "transliteration",
+    "english",
+    "translation",
+    "punjabi",
+    "larivaar"
+  ];
+
+  function walk(value) {
+    if (!value || typeof value !== "object") return;
+
+    if (Array.isArray(value)) {
+      value.forEach(walk);
+      return;
+    }
+
+    for (const [key, val] of Object.entries(value)) {
+      if (
+        keys.includes(key.toLowerCase()) &&
+        typeof val === "string" &&
+        val.trim() &&
+        !seen.has(key.toLowerCase() + val)
+      ) {
+        seen.add(key.toLowerCase() + val);
+        output.push({
+          type: key,
+          text: val
+        });
+      } else if (val && typeof val === "object") {
+        walk(val);
       }
     }
   }
+
   walk(obj);
-  return [...new Set(found)].join("\n");
+  return output;
 }
 
-async function searchShabad(){
-  const q=$("search").value.trim();
-  if(!q){$("searchStatus").textContent="Please enter a Shabad to search.";return}
-  $("results").innerHTML="";
-  $("searchStatus").textContent="Searching Gurbani...";
-  try{
-    const type=$("language").value;
-    const url=API+"/search/"+encodeURIComponent(q)+"?source=G&searchtype="+type+"&results=15";
-    const res=await fetch(url);
-    if(!res.ok)throw Error("Search service unavailable");
-    const data=await res.json();
-    const list=data.shabads||data.results||[];
-    if(!list.length){
-      $("searchStatus").textContent="No results found. Try another spelling.";
+function displayScripture(data, target) {
+  target.innerHTML = "";
+
+  const texts = collectTexts(data);
+
+  if (!texts.length) {
+    target.textContent =
+      "The response did not contain readable text. Please try again.";
+    return;
+  }
+
+  texts.forEach(item => {
+    const p = document.createElement("p");
+
+    p.className =
+      ["translation", "english"].includes(item.type.toLowerCase())
+        ? "translation"
+        : "gurbani";
+
+    p.textContent = item.text;
+
+    target.appendChild(p);
+  });
+}
+
+
+/* ==================================
+   SEARCH SHABAD
+================================== */
+
+async function searchShabad() {
+  const query = $("search").value.trim();
+
+  if (!query) {
+    $("searchStatus").textContent =
+      "Please enter a Shabad to search.";
+    return;
+  }
+
+  const searchType = $("language").value;
+
+  $("searchBtn").disabled = true;
+  $("results").innerHTML = "";
+  $("searchStatus").textContent =
+    "Searching Gurbani... Please wait.";
+
+  try {
+    const url =
+      "/search/" + encodeURIComponent(query) +
+      "?searchtype=" + searchType +
+      "&source=G&results=20";
+
+    const data = await apiGet(url);
+    const records = getRecords(data);
+
+    if (!records.length) {
+      $("searchStatus").textContent =
+        "No matching Shabads found. Try another spelling.";
       return;
     }
-    $("searchStatus").textContent=list.length+" results found.";
-    list.forEach((item)=>{
-      const id=item.shabadid||item.id;
-      const snippet=textFrom(item)||"Open this Shabad to view its full text.";
-      const card=document.createElement("div");
-      card.className="result";
-      const p=document.createElement("p");
-      p.textContent=snippet.slice(0,500);
-      const b=document.createElement("button");
-      b.textContent="Read full Shabad";
-      b.onclick=()=>loadShabad(id);
-      card.append(p,b);
-      $("results").append(card);
+
+    $("searchStatus").textContent =
+      records.length + " matching results found.";
+
+    records.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "result";
+
+      const texts = collectTexts(item);
+
+      if (texts.length) {
+        const p = document.createElement("p");
+        p.className = "gurbani";
+        p.textContent = texts[0].text;
+        card.appendChild(p);
+      } else {
+        const p = document.createElement("p");
+        p.textContent = "Matching Gurbani result";
+        card.appendChild(p);
+      }
+
+      const shabadId = findShabadId(item);
+
+      if (shabadId) {
+        const button = document.createElement("button");
+        button.textContent = "Read Full Shabad";
+
+        button.onclick = () => loadShabad(shabadId);
+
+        card.appendChild(button);
+      }
+
+      $("results").appendChild(card);
     });
-  }catch(e){
-    $("searchStatus").textContent="Could not connect. Check your internet and try again.";
+
+  } catch (error) {
+    $("searchStatus").textContent =
+      "Could not connect to Gurbani search. Please try again later.";
+    console.error(error);
+
+  } finally {
+    $("searchBtn").disabled = false;
   }
 }
 
-async function loadShabad(id){
-  if(!id)return;
-  $("reader").textContent="Loading Shabad...";
-  try{
-    const res=await fetch(API+"/shabad/"+encodeURIComponent(id));
-    if(!res.ok)throw Error();
-    const data=await res.json();
-    const txt=textFrom(data);
-    $("reader").textContent=txt||JSON.stringify(data,null,2);
-    $("reader").scrollIntoView({behavior:"smooth"});
-  }catch(e){
-    $("reader").textContent="Unable to load this Shabad. Please try again.";
+
+/* ==================================
+   LOAD COMPLETE SHABAD
+================================== */
+
+async function loadShabad(id) {
+  $("reader").textContent = "Loading Shabad...";
+
+  try {
+    const data = await apiGet(
+      "/shabads/" + encodeURIComponent(id)
+    );
+
+    displayScripture(data, $("reader"));
+
+    $("reader").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+    $("reader").textContent =
+      "Unable to load this Shabad. Please try again.";
+
+    console.error(error);
   }
 }
 
-async function loadAng(){
-  const n=Number($("ang").value);
-  if(!Number.isInteger(n)||n<1||n>1430){
-    $("reader").textContent="Enter a valid Ang number from 1 to 1430.";
+
+/* ==================================
+   GURBANI ANG READER
+================================== */
+
+async function loadAng() {
+  const number = Number($("ang").value);
+
+  if (
+    !Number.isInteger(number) ||
+    number < 1 ||
+    number > 1430
+  ) {
+    $("reader").textContent =
+      "Please enter an Ang number from 1 to 1430.";
     return;
   }
-  $("reader").textContent="Loading Ang "+n+"...";
-  try{
-    const res=await fetch(API+"/ang/"+n);
-    if(!res.ok)throw Error();
-    const data=await res.json();
-    const txt=textFrom(data);
-    $("reader").textContent=txt||JSON.stringify(data,null,2);
-  }catch(e){
-    $("reader").textContent="Unable to load this Ang. Please try again.";
+
+  $("reader").textContent =
+    "Loading Ang " + number + "...";
+
+  try {
+    const data = await apiGet(
+      "/angs/" + number + "/G"
+    );
+
+    displayScripture(data, $("reader"));
+
+  } catch (error) {
+    $("reader").textContent =
+      "Unable to load this Ang. Please try again.";
+
+    console.error(error);
   }
 }
 
-function youtubeSearch(){
-  const q=$("ytSearch").value.trim();
-  if(!q)return;
-  const url="https://www.youtube.com/results?search_query="+encodeURIComponent(q+" Gurbani Kirtan");
-  $("youtubeLink").innerHTML='<a href="'+url+'" target="_blank" rel="noopener">Open YouTube Kirtan search ↗</a>';
+
+/* ==================================
+   YOUTUBE KIRTAN SEARCH
+================================== */
+
+function youtubeSearch() {
+  const query = $("ytSearch").value.trim();
+
+  if (!query) return;
+
+  const url =
+    "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(query + " Gurbani Kirtan");
+
+  $("youtubeLink").innerHTML = "";
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Open Kirtan Search on YouTube ↗";
+
+  $("youtubeLink").appendChild(link);
 }
 
-function playYoutube(){
-  const raw=$("ytUrl").value.trim();
-  let id="";
-  try{
-    const u=new URL(raw);
-    if(u.hostname.includes("youtu.be"))id=u.pathname.slice(1);
-    else if(u.hostname.includes("youtube.com"))id=u.searchParams.get("v")||u.pathname.split("/").pop();
-  }catch(e){}
-  if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){
-    $("youtubePlayer").textContent="Please paste a valid YouTube video link.";
+function playYoutube() {
+  const raw = $("ytUrl").value.trim();
+  let id = "";
+
+  try {
+    const url = new URL(raw);
+
+    if (url.hostname === "youtu.be") {
+      id = url.pathname.slice(1).split("/")[0];
+    } else if (
+      url.hostname.includes("youtube.com")
+    ) {
+      id =
+        url.searchParams.get("v") ||
+        url.pathname.split("/").pop();
+    }
+  } catch (error) {}
+
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+    $("youtubePlayer").textContent =
+      "Please enter a valid YouTube video URL.";
     return;
   }
-  $("youtubePlayer").innerHTML='<iframe width="100%" height="220" src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube Kirtan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;border-radius:12px"></iframe>';
+
+  $("youtubePlayer").innerHTML = "";
+
+  const iframe = document.createElement("iframe");
+
+  iframe.height = "230";
+  iframe.src =
+    "https://www.youtube-nocookie.com/embed/" + id;
+
+  iframe.title = "Gurbani Kirtan";
+  iframe.allow =
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  iframe.allowFullscreen = true;
+
+  $("youtubePlayer").appendChild(iframe);
 }
 
-/* Personal audio library stored in this browser */
-let db;
-function openDB(){
-  return new Promise((resolve,reject)=>{
-    const request=indexedDB.open("AmritVelaAudio",1);
-    request.onupgradeneeded=()=>{
-      request.result.createObjectStore("tracks",{keyPath:"id",autoIncrement:true});
+
+/* ==================================
+   PERSONAL AUDIO LIBRARY
+================================== */
+
+let db = null;
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(
+      "AmritVelaAudio",
+      1
+    );
+
+    request.onupgradeneeded = () => {
+      const database = request.result;
+
+      if (!database.objectStoreNames.contains("tracks")) {
+        database.createObjectStore("tracks", {
+          keyPath: "id",
+          autoIncrement: true
+        });
+      }
     };
-    request.onsuccess=()=>{db=request.result;resolve(db)};
-    request.onerror=()=>reject(request.error);
+
+    request.onsuccess = () => {
+      db = request.result;
+      resolve(db);
+    };
+
+    request.onerror = () => reject(request.error);
   });
 }
-function getAllTracks(){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction("tracks","readonly");
-    const req=tx.objectStore("tracks").getAll();
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(req.error);
+
+function getTracks() {
+  return new Promise((resolve, reject) => {
+    const transaction =
+      db.transaction("tracks", "readonly");
+
+    const request =
+      transaction.objectStore("tracks").getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
   });
 }
-async function refreshLibrary(){
-  try{
-    const tracks=await getAllTracks();
-    $("library").innerHTML="";
-    if(!tracks.length){
-      $("library").textContent="Your audio library is empty. Upload your first recording.";
+
+async function refreshLibrary() {
+  if (!db) return;
+
+  const library = $("library");
+  library.innerHTML = "";
+
+  try {
+    const tracks = await getTracks();
+
+    if (!tracks.length) {
+      library.textContent =
+        "Your audio library is empty. Upload your first recording.";
       return;
     }
-    tracks.forEach(track=>{
-      const row=document.createElement("div");
-      row.className="result";
-      const name=document.createElement("p");
-      name.textContent=track.name;
-      const play=document.createElement("button");
-      play.textContent="Play";
-      play.onclick=()=>{
-        const url=URL.createObjectURL(track.file);
-        $("audioPlayer").innerHTML="";
-        const audio=document.createElement("audio");
-        audio.controls=true;
-        audio.src=url;
-        $("audioPlayer").append(audio);
-        audio.play();
+
+    tracks.forEach(track => {
+      const card = document.createElement("div");
+      card.className = "result";
+
+      const name = document.createElement("p");
+      name.textContent = track.name;
+      name.className = "gurbani";
+
+      const play = document.createElement("button");
+      play.textContent = "▶ Play";
+
+      play.onclick = () => {
+        const audioUrl =
+          URL.createObjectURL(track.file);
+
+        $("audioPlayer").innerHTML = "";
+
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.src = audioUrl;
+
+        $("audioPlayer").appendChild(audio);
+
+        audio.play().catch(() => {
+          audio.controls = true;
+        });
       };
-      const remove=document.createElement("button");
-      remove.textContent="Delete";
-      remove.className="secondary";
-      remove.onclick=async()=>{
-        if(!confirm("Delete this recording?"))return;
-        const tx=db.transaction("tracks","readwrite");
-        tx.objectStore("tracks").delete(track.id);
-        tx.oncomplete=refreshLibrary;
+
+      const remove = document.createElement("button");
+      remove.textContent = "Delete";
+      remove.className = "secondary";
+
+      remove.onclick = () => {
+        if (!confirm("Delete this recording?")) return;
+
+        const transaction =
+          db.transaction("tracks", "readwrite");
+
+        transaction.objectStore("tracks").delete(track.id);
+
+        transaction.oncomplete = refreshLibrary;
       };
-      row.append(name,play,remove);
-      $("library").append(row);
+
+      card.append(name, play, remove);
+      library.appendChild(card);
     });
-  }catch(e){
-    $("library").textContent="Could not open your audio library.";
+
+  } catch (error) {
+    library.textContent =
+      "Unable to load your audio library.";
+    console.error(error);
   }
 }
-$("audioFiles").addEventListener("change",async e=>{
-  const files=[...e.target.files];
-  for(const file of files){
-    if(!file.type.startsWith("audio/"))continue;
-    await new Promise((resolve,reject)=>{
-      const tx=db.transaction("tracks","readwrite");
-      tx.objectStore("tracks").add({name:file.name,file});
-      tx.oncomplete=resolve;
-      tx.onerror=reject;
+
+$("audioFiles").addEventListener("change", async event => {
+  if (!db) {
+    alert("Audio storage is not ready. Refresh the page.");
+    return;
+  }
+
+  const files = Array.from(event.target.files);
+
+  for (const file of files) {
+    if (!file.type.startsWith("audio/")) continue;
+
+    await new Promise((resolve, reject) => {
+      const transaction =
+        db.transaction("tracks", "readwrite");
+
+      transaction.objectStore("tracks").add({
+        name: file.name,
+        file: file
+      });
+
+      transaction.oncomplete = resolve;
+      transaction.onerror = reject;
     });
   }
-  e.target.value="";
+
+  event.target.value = "";
   refreshLibrary();
 });
-openDB().then(refreshLibrary).catch(()=>{
-  $("library").textContent="Audio storage is unavailable in this browser.";
-});
+
+
+/* ==================================
+   INITIALIZE APP
+================================== */
+
+openDatabase()
+  .then(refreshLibrary)
+  .catch(error => {
+    $("library").textContent =
+      "Audio storage is unavailable in this browser.";
+    console.error(error);
+  });
+
 </script>
+
 </body>
 </html>
-
